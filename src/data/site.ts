@@ -87,6 +87,23 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // Work projects: live sites only. The code is company-owned, so no repo links.
+  {
+    title: "IRCTC eCatering",
+    description:
+      "Food ordering for train passengers across India. I built eCatering Assist for order help, Universal Search and an LRU cache that cut redundant API calls by 40%, and led the Next.js upgrade that made the site 25–30% faster.",
+    href: "https://ecatering.irctc.co.in/",
+    tags: ["Next.js", "React", "Tailwind CSS", "Zustand", "Firebase"],
+    year: "2023–Present",
+  },
+  {
+    title: "Karnataka Tourism",
+    description:
+      "The state's official tourism platform and its admin portal for bookings, listings and workflows. I built a config-driven multi-step form system and search and filtering for large datasets.",
+    href: "https://karnatakatourism.org/en",
+    tags: ["Next.js", "TanStack", "Tailwind CSS"],
+    year: "2023–Present",
+  },
   {
     title: "Matchiffy",
     description:
