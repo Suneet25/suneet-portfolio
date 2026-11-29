@@ -1,8 +1,16 @@
 // All of the site's content lives here. Edit this file to make the portfolio yours.
 
+// Canonical URL for metadata, link previews and the sitemap. Set NEXT_PUBLIC_SITE_URL once you
+// add a custom domain; until then Vercel's production URL is used automatically.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const site = {
   name: "Suneet Panigrahi",
-  url: "https://example.com",
+  url: siteUrl,
   email: "suneetpanigrahi53@gmail.com",
   avatar: "/avatar.jpeg",
   headline: "Software engineer, builder, and lifelong learner.",
@@ -27,66 +35,57 @@ export const newsletter = {
 };
 
 export const socials = [
-  { name: "GitHub", href: "https://github.com/", icon: "github" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { name: "X", href: "https://x.com/", icon: "x" },
-  { name: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
+  { name: "GitHub", href: "https://github.com/Suneet25", icon: "github" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/suneetpanigrahi25", icon: "linkedin" },
+  { name: "Instagram", href: "https://www.instagram.com/suneet_panigrahi", icon: "instagram" },
   { name: "Email", href: `mailto:${site.email}`, icon: "mail" },
 ] as const;
 
-// Five photos shown as a tilted gallery on the home page. Drop your own into /public/gallery.
+// Five images shown as a tilted gallery on the home page. Swap in your own from /public/gallery.
 export const gallery = [
-  { src: "/gallery/photo-1.svg", alt: "Photo 1" },
-  { src: "/gallery/photo-2.svg", alt: "Photo 2" },
-  { src: "/gallery/photo-3.svg", alt: "Photo 3" },
-  { src: "/gallery/photo-4.svg", alt: "Photo 4" },
-  { src: "/gallery/photo-5.svg", alt: "Photo 5" },
+  { src: "/gallery/code.svg", alt: "TypeScript code in an editor" },
+  { src: "/gallery/terminal.svg", alt: "Terminal running a build, tests and a deploy" },
+  { src: "/gallery/craft.svg", alt: "Build. Ship. Learn. Repeat." },
+  { src: "/gallery/stack.svg", alt: "Tech stack: React, Node.js, TypeScript, Express, MongoDB, Socket.io, Next.js, Tailwind" },
+  { src: "/gallery/commits.svg", alt: "Contribution graph of weekly commits" },
 ];
 
 export type Work = {
   company: string;
-  title: string;
+  title?: string;
+  type?: string; // e.g. Internship
   start: string;
-  end?: string;
-  href?: string;
-  logo?: string;
+  end?: string; // omit for a current role
+  href?: string; // company website
+  logo?: string; // e.g. "/logos/ipsator.png" in /public
 };
 
 export const work: Work[] = [
-  { company: "Company One", title: "Software Engineer", start: "2023", href: "#" },
-  { company: "Company Two", title: "Software Engineering Intern", start: "2022", end: "2023", href: "#" },
-  { company: "University", title: "B.Tech, Computer Science", start: "2019", end: "2023", href: "#" },
+  { company: "Ipsator", title: "Software Engineer", start: "Nov 2023" },
+  { company: "Royal Infraconstru Ltd.", start: "Nov 2021", end: "Feb 2022" },
 ];
 
 export type Project = {
   title: string;
   description: string;
   href?: string;
+  links?: { label: string; href: string }[]; // extra links, e.g. GitHub repos
   tags: string[];
   year: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "Project Alpha",
-    description: "A full-stack web app that helps people track habits with a clean, minimal interface.",
-    href: "https://github.com/",
-    tags: ["Next.js", "TypeScript", "Postgres"],
+    title: "Matchiffy",
+    description:
+      "A swipe-to-match app for finding people to code, train, travel or hang out with. Each mode has its own compatibility score and icebreakers, and chat opens only after both people match.",
+    href: "https://matchiffy.in",
+    links: [
+      { label: "Frontend", href: "https://github.com/Suneet25/Tinder-Dev-Frontend" },
+      { label: "Backend", href: "https://github.com/Suneet25/Tinder-Dev-Backend" },
+    ],
+    tags: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
     year: "2026",
-  },
-  {
-    title: "Project Beta",
-    description: "A CLI tool that automates repetitive developer workflows and saves hours each week.",
-    href: "https://github.com/",
-    tags: ["Node.js", "CLI"],
-    year: "2025",
-  },
-  {
-    title: "Project Gamma",
-    description: "A machine-learning experiment that classifies images in the browser in real time.",
-    href: "https://github.com/",
-    tags: ["Python", "TensorFlow.js"],
-    year: "2024",
   },
 ];
 
@@ -95,40 +94,22 @@ export type Post = {
   title: string;
   summary: string;
   date: string; // YYYY-MM-DD
-  body: string[]; // one entry per paragraph
+  body?: string[]; // one entry per paragraph, for posts hosted on this site
+  linkedin?: string; // LinkedIn post URL; the post opens on LinkedIn instead of a page here
 };
 
+// Shown on the Posts page as a link to everything you've posted on LinkedIn.
+export const linkedinActivity = "https://www.linkedin.com/in/suneetpanigrahi25/recent-activity/all/";
+
 export const posts: Post[] = [
-  {
-    slug: "hello-world",
-    title: "Hello, world",
-    summary: "Why I built this site and what I plan to write about.",
-    date: "2026-10-03",
-    body: [
-      "Welcome to my corner of the internet. I built this site to share what I'm working on and what I'm learning.",
-      "Expect posts about software engineering, design, productivity, and the occasional side project.",
-    ],
-  },
-  {
-    slug: "my-dev-setup",
-    title: "My development setup",
-    summary: "The editor, terminal, and tools I use every day.",
-    date: "2026-09-15",
-    body: [
-      "A good setup removes friction. Here's a quick look at the tools I rely on daily and why I picked them.",
-      "See the Uses page for the full list.",
-    ],
-  },
-  {
-    slug: "lessons-from-my-first-year",
-    title: "Lessons from my first year as an engineer",
-    summary: "What I wish I'd known when I started writing code professionally.",
-    date: "2026-08-01",
-    body: [
-      "Ship small, ask questions early, and write things down. Those three habits made the biggest difference for me.",
-      "Above all: be kind to your future self by leaving the codebase a little better than you found it.",
-    ],
-  },
+  // Add a LinkedIn post like this:
+  // {
+  //   slug: "shipping-matchiffy",
+  //   title: "Shipping Matchiffy",
+  //   summary: "What I learned building and launching Matchiffy.",
+  //   date: "2026-11-02",
+  //   linkedin: "https://www.linkedin.com/posts/...",
+  // },
 ];
 
 export const about = {

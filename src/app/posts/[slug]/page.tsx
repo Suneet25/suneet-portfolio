@@ -8,7 +8,8 @@ import { formatDate } from "@/components/PostList";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  // LinkedIn posts open on LinkedIn, so only posts hosted here get a page.
+  return posts.filter((p) => !p.linkedin).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
-  if (!post) notFound();
+  if (!post || post.linkedin) notFound();
 
   return (
     <article>
@@ -34,7 +35,7 @@ export default async function PostPage({ params }: Props) {
         </time>
       </Section>
       <Section index={1} className="space-y-5 leading-relaxed text-primary/85">
-        {post.body.map((p) => (
+        {(post.body ?? []).map((p) => (
           <p key={p}>{p}</p>
         ))}
       </Section>

@@ -8,14 +8,21 @@ import Newsletter from "@/components/Newsletter";
 import { ArrowUpRightIcon, socialIcons } from "@/components/Icons";
 
 export default function Home() {
-  const recent = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  const recent = [...posts]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 4);
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
-      <Section index={0} className="flex flex-col items-center gap-8 text-center sm:items-start sm:text-left">
+      <Section
+        index={0}
+        className="flex flex-col items-center gap-8 text-center sm:items-start sm:text-left"
+      >
         {/* The header renders the avatar here and shrinks it into the nav on scroll */}
         <div id="hero-avatar" className="size-16" aria-hidden />
-        <h1 className="text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl">{site.headline}</h1>
+        <h1 className="text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl">
+          {site.headline}
+        </h1>
         <p className="text-lg leading-relaxed text-secondary">
           {site.intro.map((part, i) =>
             typeof part === "string" ? (
@@ -28,7 +35,7 @@ export default function Home() {
               >
                 {part.text}
               </Link>
-            )
+            ),
           )}
         </p>
         <ul className="flex justify-center gap-6 sm:justify-start">
@@ -55,15 +62,20 @@ export default function Home() {
         <Gallery />
       </Section>
 
-      <Section index={2}>
-        <div className="mb-4 flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 className="text-sm font-medium text-secondary">Recent posts</h2>
-          <Link href="/posts" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-accent">
-            All posts <ArrowUpRightIcon width={14} height={14} />
-          </Link>
-        </div>
-        <PostList posts={recent} />
-      </Section>
+      {recent.length > 0 && (
+        <Section index={2}>
+          <div className="mb-4 flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2 className="text-sm font-medium text-secondary">Recent posts</h2>
+            <Link
+              href="/posts"
+              className="inline-flex items-center gap-1 text-sm text-secondary hover:text-accent"
+            >
+              All posts <ArrowUpRightIcon width={14} height={14} />
+            </Link>
+          </div>
+          <PostList posts={recent} />
+        </Section>
+      )}
 
       <Section index={3}>
         <Newsletter />

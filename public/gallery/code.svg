@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><radialGradient id="glow" cx="0.85" cy="0.05" r="0.9"><stop offset="0" stop-color="#f87171" stop-opacity="0.28"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient></defs><rect width="450" height="500" fill="#121212"/><rect width="450" height="500" fill="url(#glow)"/>
+<rect x="20" y="36" width="410" height="428" rx="18" fill="#1b1b1b" stroke="#2c2c2c"/><circle cx="44" cy="62" r="6" fill="#ff5f57"/><circle cx="64" cy="62" r="6" fill="#febc2e"/><circle cx="84" cy="62" r="6" fill="#28c840"/>
+<text x="225" y="67" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#71717a" text-anchor="middle">match.ts</text>
+<line x1="20" y1="88" x2="430" y2="88" stroke="#2c2c2c"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15">
+<text x="40" y="124" fill="#52525b">1</text><text x="68" y="124"><tspan fill="#f87171">export async function</tspan> <tspan fill="#fbbf24">match</tspan><tspan fill="#d4d4d8">(</tspan></text>
+<text x="40" y="152" fill="#52525b">2</text><text x="86" y="152"><tspan fill="#d4d4d8">a: User, b: User</tspan></text>
+<text x="40" y="180" fill="#52525b">3</text><text x="68" y="180"><tspan fill="#d4d4d8">) {</tspan></text>
+<text x="40" y="208" fill="#52525b">4</text><text x="86" y="208"><tspan fill="#f87171">const</tspan><tspan fill="#d4d4d8"> score = </tspan><tspan fill="#fbbf24">compatibility</tspan><tspan fill="#d4d4d8">(a, b);</tspan></text>
+<text x="40" y="236" fill="#52525b">5</text><text x="86" y="236"><tspan fill="#71717a">// chat unlocks on a mutual like</tspan></text>
+<text x="40" y="264" fill="#52525b">6</text><text x="86" y="264"><tspan fill="#f87171">if</tspan><tspan fill="#d4d4d8"> (a.likes(b) &amp;&amp; b.likes(a)) {</tspan></text>
+<text x="40" y="292" fill="#52525b">7</text><text x="104" y="292"><tspan fill="#f87171">await</tspan><tspan fill="#d4d4d8"> chat.</tspan><tspan fill="#fbbf24">open</tspan><tspan fill="#d4d4d8">(a, b);</tspan></text>
+<text x="40" y="320" fill="#52525b">8</text><text x="86" y="320"><tspan fill="#d4d4d8">}</tspan></text>
+<text x="40" y="348" fill="#52525b">9</text><text x="86" y="348"><tspan fill="#f87171">return</tspan><tspan fill="#d4d4d8"> score;</tspan></text>
+<text x="40" y="376" fill="#52525b">10</text><text x="68" y="376"><tspan fill="#d4d4d8">}</tspan></text>
+</g>
+<rect x="68" y="398" width="9" height="19" fill="url(#g)"/>
+<line x1="20" y1="436" x2="430" y2="436" stroke="#2c2c2c"/><text x="40" y="455" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#71717a">TypeScript  ·  UTF-8  ·  main</text>
+</svg>

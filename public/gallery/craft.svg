@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><radialGradient id="glow" cx="0.85" cy="0.05" r="0.9"><stop offset="0" stop-color="#f87171" stop-opacity="0.28"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient></defs><rect width="450" height="500" fill="#121212"/><rect width="450" height="500" fill="url(#glow)"/>
+<rect width="450" height="500" fill="url(#g)" opacity="0.92"/>
+<text x="36" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#1b1b1b" fill-opacity="0.7" letter-spacing="2">// HOW I WORK</text>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Helvetica,Arial,sans-serif" font-weight="800" fill="#161616" font-size="56" letter-spacing="-2">
+<text x="34" y="200">Build.</text><text x="34" y="268">Ship.</text><text x="34" y="336">Learn.</text><text x="34" y="404">Repeat.</text>
+</g>
+<text x="36" y="456" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#1b1b1b" fill-opacity="0.75">while (curious) { build(); }</text>
+</svg>
