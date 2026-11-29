@@ -6,6 +6,7 @@ import PostList from "@/components/PostList";
 import WorkList from "@/components/WorkList";
 import Newsletter from "@/components/Newsletter";
 import ResumeButton from "@/components/ResumeButton";
+import LearningCard from "@/components/LearningCard";
 import { ArrowUpRightIcon, socialIcons } from "@/components/Icons";
 
 export default function Home() {
@@ -87,6 +88,10 @@ export default function Home() {
 
       <Section index={4} title="Work">
         <WorkList />
+      </Section>
+
+      <Section index={5} title="Learning">
+        <LearningCard />
       </Section>
     </div>
   );

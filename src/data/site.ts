@@ -38,9 +38,20 @@ export const newsletter = {
 export const socials = [
   { name: "GitHub", href: "https://github.com/Suneet25", icon: "github" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/suneetpanigrahi25", icon: "linkedin" },
+  { name: "NamasteDev", href: "https://namastedev.com/suneetpanigrahi53", icon: "code" },
   { name: "Instagram", href: "https://www.instagram.com/suneet_panigrahi", icon: "instagram" },
   { name: "Email", href: `mailto:${site.email}`, icon: "mail" },
 ] as const;
+
+// Learning profile shown as a card on the home page. NamasteDev can't be embedded (it blocks
+// iframes), so the card links out. Update the highlight now and then; it doesn't sync on its own.
+export const learning = {
+  platform: "NamasteDev",
+  href: "https://namastedev.com/suneetpanigrahi53",
+  title: "Learning in public on NamasteDev",
+  description: "Courses, interview practice and DSA, a little every week to keep sharpening the fundamentals.",
+  highlight: "262 contributions in the last year",
+};
 
 // Five images shown as a tilted gallery on the home page. Swap in your own from /public/gallery.
 export const gallery = [

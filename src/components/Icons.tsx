@@ -63,6 +63,14 @@ export function DownloadIcon(p: P) {
   );
 }
 
+export function CodeIcon(p: P) {
+  return (
+    <svg {...base} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
 export function SunIcon(p: P) {
   return (
     <svg {...base} width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" {...p}>
@@ -86,4 +94,5 @@ export const socialIcons = {
   x: XIcon,
   instagram: InstagramIcon,
   mail: MailIcon,
+  code: CodeIcon,
 };
