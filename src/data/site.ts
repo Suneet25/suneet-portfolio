@@ -81,6 +81,7 @@ export type Project = {
   title: string;
   description: string;
   href?: string;
+  logo?: string; // e.g. "/logos/matchiffy.svg" in /public; square or wide both work
   links?: { label: string; href: string }[]; // extra links, e.g. GitHub repos
   tags: string[];
   year: string;
@@ -93,6 +94,7 @@ export const projects: Project[] = [
     description:
       "Food ordering for train passengers across India. I built eCatering Assist for order help, Universal Search and an LRU cache that cut redundant API calls by 40%, and led the Next.js upgrade that made the site 25–30% faster.",
     href: "https://ecatering.irctc.co.in/",
+    logo: "/logos/ecatering.png",
     tags: ["Next.js", "React", "Tailwind CSS", "Zustand", "Firebase"],
     year: "2023–Present",
   },
@@ -101,6 +103,7 @@ export const projects: Project[] = [
     description:
       "The state's official tourism platform and its admin portal for bookings, listings and workflows. I built a config-driven multi-step form system and search and filtering for large datasets.",
     href: "https://karnatakatourism.org/en",
+    logo: "/logos/karnataka-tourism.svg",
     tags: ["Next.js", "TanStack", "Tailwind CSS"],
     year: "2023–Present",
   },
@@ -109,6 +112,7 @@ export const projects: Project[] = [
     description:
       "A swipe-to-match app for finding people to code, train, travel or hang out with. Each mode has its own compatibility score and icebreakers, and chat opens only after both people match.",
     href: "https://matchiffy.in",
+    logo: "/logos/matchiffy.svg",
     links: [
       { label: "Frontend", href: "https://github.com/Suneet25/Tinder-Dev-Frontend" },
       { label: "Backend", href: "https://github.com/Suneet25/Tinder-Dev-Backend" },
