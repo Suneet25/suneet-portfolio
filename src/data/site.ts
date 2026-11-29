@@ -13,6 +13,7 @@ export const site = {
   url: siteUrl,
   email: "suneetpanigrahi53@gmail.com",
   avatar: "/avatar.jpeg",
+  resume: "/Suneet_Panigrahi_Resume.pdf", // in /public; replace the file to update it
   headline: "Software engineer, builder, and lifelong learner.",
   // Plain strings and { text, href } links are rendered inline.
   intro: [

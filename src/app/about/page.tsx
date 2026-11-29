@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { about, site, socials } from "@/data/site";
 import Section from "@/components/Section";
 import WorkList from "@/components/WorkList";
+import ResumeButton from "@/components/ResumeButton";
 import { socialIcons } from "@/components/Icons";
 
 export const metadata: Metadata = { title: "About", description: `About ${site.name}` };
@@ -13,6 +14,7 @@ export default function AboutPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{site.name}</h1>
           <p className="mt-2 text-gradient font-medium">{site.headline}</p>
+          <ResumeButton className="mt-5" />
         </div>
       </Section>
 

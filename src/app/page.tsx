@@ -5,6 +5,7 @@ import Gallery from "@/components/Gallery";
 import PostList from "@/components/PostList";
 import WorkList from "@/components/WorkList";
 import Newsletter from "@/components/Newsletter";
+import ResumeButton from "@/components/ResumeButton";
 import { ArrowUpRightIcon, socialIcons } from "@/components/Icons";
 
 export default function Home() {
@@ -38,24 +39,27 @@ export default function Home() {
             ),
           )}
         </p>
-        <ul className="flex justify-center gap-6 sm:justify-start">
-          {socials.map((s) => {
-            const Icon = socialIcons[s.icon];
-            return (
-              <li key={s.name}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.name}
-                  className="text-secondary transition-colors hover:text-accent"
-                >
-                  <Icon width={22} height={22} />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex flex-col items-center gap-6 sm:flex-row">
+          <ResumeButton />
+          <ul className="flex justify-center gap-6 sm:justify-start">
+            {socials.map((s) => {
+              const Icon = socialIcons[s.icon];
+              return (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.name}
+                    className="text-secondary transition-colors hover:text-accent"
+                  >
+                    <Icon width={22} height={22} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </Section>
 
       <Section index={1}>

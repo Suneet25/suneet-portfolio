@@ -55,6 +55,14 @@ export function ArrowUpRightIcon(p: P) {
   );
 }
 
+export function DownloadIcon(p: P) {
+  return (
+    <svg {...base} width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+    </svg>
+  );
+}
+
 export function SunIcon(p: P) {
   return (
     <svg {...base} width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" {...p}>
