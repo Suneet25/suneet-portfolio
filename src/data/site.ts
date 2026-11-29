@@ -49,7 +49,7 @@ export const learning = {
   platform: "NamasteDev",
   href: "https://namastedev.com/suneetpanigrahi53",
   title: "Learning in public on NamasteDev",
-  description: "Courses, interview practice and DSA, a little every week to keep sharpening the fundamentals.",
+  description: "Courses, practices and DSA, a little every week to keep sharpening the fundamentals.",
   highlight: "262 contributions in the last year",
 };
 
